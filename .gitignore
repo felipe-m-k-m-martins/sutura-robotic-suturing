@@ -1,0 +1,47 @@
+# ROS2 Workspace
+build/
+install/
+log/
+COLCON_IGNORE
+AMENT_IGNORE
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual Environments
+.venv/
+venv/
+env/
+ENV/
+*.egg-info/
+.eggs/
+dist/
+wheels/
+
+# IDEs and editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+tempCodeRunnerFile.py
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# FreeCAD / SolidWorks / Fusion360 lock and temp files
+*.lock
+*~*.sldprt
+*~*.sldasm
+*.tmp
+
+# Slicer temporary files (PrusaSlicer, Cura, Bambu Studio)
+*.gcode
+*.3mf.bak

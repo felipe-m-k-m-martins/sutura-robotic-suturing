@@ -1,30 +1,52 @@
-# SUTURA: Low-Cost Autonomous Suturing (hardware side)
+# SUTURA: Low-Cost Autonomous Suturing
 
 ![Pen holder for the Niryo Ned gripper](images/pen-holder.png)
 
 SUTURA (Suture Robotisée Autonome à faible coût) is the year project of a team of three students in the Autonomous Robotics program at ENSTA (2026 to 2027, in progress). The goal is a demonstrator that goes from detecting an incision on a silicone suture pad to closing it, with a budget of about 2,000 euros. Tests are only done on silicone pads.
 
-I am responsible for the hardware: the workstation of the Niryo Ned 1 arm and the integration of the arm with the rest of the system. This repository holds that part of the work. The ROS 2 software of the project is developed in the team repository.
+The planned pipeline: a sensor captures the wound area, the system builds a 2.5D map of the surface, computes the stitch points, turns them into arm trajectories and joint commands, and asks the user to confirm each critical step.
 
-## Contents
+I am responsible for the hardware: the workstation of the Niryo Ned 1 arm and its integration with the rest of the system.
+
+## Repository contents
+
+```
+src/sutura/        ROS 2 package of the team (ament_python, ROS 2 Jazzy)
+ARCHITECTURE.md    architecture of the package: what is implemented and what is planned
+docs/SETUP.md      environment setup (ROS 2 Jazzy, PyNiryo 1.0.5, network with the Ned 1)
+hardware/scripts/  my calibration and test scripts for the Ned 1 (Python, PyNiryo 1.0.5)
+hardware/cad/      pen holder for the gripper (STEP)
+images/            figures used in this README
+```
+
+## ROS 2 package (team)
+
+Current state, as described in [`ARCHITECTURE.md`](ARCHITECTURE.md):
+
+- **Implemented:** data models (point, orientation, pose, stitch target, 2D grid map), a linear suture pattern generator, an arm driver interface with a mock driver and a driver for the MAKIINA arm, RViz markers and unit tests.
+- **Planned:** vision, trajectory planning, control and supervisor nodes, and a driver for the Niryo Ned 1, which replaced the MAKIINA as the project arm.
+
+The unit tests need ROS 2 (`geometry_msgs`, `rclpy`). The documentation is in Portuguese and the code in English.
+
+## Hardware work (mine)
 
 | File | What it does |
 |---|---|
-| `scripts/calib_ned.py` | Calibration suite for the Ned 1 from the PC (PyNiryo 1.0.5): pre-checks, motor calibration, joint offset, gain and backlash, settling time, Cartesian repeatability over a grid of the workspace and wrist stability. Writes CSV, JSON and a text summary for each run. Modules C0 to C5 are implemented. |
-| `scripts/desenho_caneta.py` | Drawing test with a pen in the holder on flat paper: 5-point plane calibration, then squares, rectangles, triangles, circles and zigzags that imitate a running suture. |
-| `scripts/teste_juntas.py` | Moves each joint alone from the home pose and measures the error after 0.5 s. |
-| `scripts/teste_precisao.py` | Compares `move_pose` and `move_linear_pose` with two tool pitches on the same 8 cm square. |
-| `scripts/teste_zigzag.py` | First zigzag suture test with the pen held by the gripper. |
-| `cad/pen-holder.step` | Pen holder for the gripper (43 × 115 × 24 mm). |
+| `hardware/scripts/calib_ned.py` | Calibration suite for the Ned 1 from the PC: pre-checks, motor calibration, joint offset, gain and backlash, settling time, Cartesian repeatability over a grid of the workspace and wrist stability. Writes CSV, JSON and a text summary for each run. Modules C0 to C5 are implemented. |
+| `hardware/scripts/desenho_caneta.py` | Drawing test with a pen in the holder on flat paper: 5-point plane calibration, then squares, rectangles, triangles, circles and zigzags that imitate a running suture. |
+| `hardware/scripts/teste_juntas.py` | Moves each joint alone from the home pose and measures the error after 0.5 s. |
+| `hardware/scripts/teste_precisao.py` | Compares `move_pose` and `move_linear_pose` with two tool pitches on the same 8 cm square. |
+| `hardware/scripts/teste_zigzag.py` | First zigzag suture test with the pen held by the gripper. |
+| `hardware/cad/pen-holder.step` | Pen holder for the gripper (43 × 115 × 24 mm). |
 
 `calib_ned.py` and `desenho_caneta.py` have a `--sim` mode with a fake robot, to check the whole flow without the arm:
 
 ```
-python calib_ned.py --sim --yes --only C0,C1,C2,C3,C4,C5
-python desenho_caneta.py --sim
+python hardware/scripts/calib_ned.py --sim --yes --only C0,C1,C2,C3,C4,C5
+python hardware/scripts/desenho_caneta.py --sim
 ```
 
-The scripts need Python 3 and, on the real arm, `pyniryo` 1.0.5. Comments and console messages are in Portuguese.
+On the real arm they need `pyniryo` 1.0.5. Comments and console messages of these scripts are in Portuguese.
 
 ## Team
 
@@ -32,7 +54,7 @@ Felipe Martins (hardware), Henrique Yuiti Kado and Thiago José Grangeiro Costa.
 
 ## Attribution and usage
 
-Shared for portfolio and educational purposes. No license is granted for reuse or redistribution. For other uses, contact me through [LinkedIn](https://www.linkedin.com/in/felipe-m-k-m-martins).
+Shared for portfolio and educational purposes with the agreement of the team. The code is released under the MIT License (see [`LICENSE`](LICENSE)). For other uses, contact me through [LinkedIn](https://www.linkedin.com/in/felipe-m-k-m-martins).
 
 ## Author
 
