@@ -24,7 +24,8 @@ images/            figures used in this README
 Current state, as described in [`ARCHITECTURE.md`](ARCHITECTURE.md):
 
 - **Implemented:** data models (point, orientation, pose, stitch target, 2D grid map), a linear suture pattern generator, an arm driver interface with a mock driver and a driver for the MAKIINA arm, RViz markers and unit tests.
-- **Planned:** vision, trajectory planning, control and supervisor nodes, and a driver for the Niryo Ned 1, which replaced the MAKIINA as the project arm.
+- **In the team repository, not included here:** a ROS 2 driver for the Niryo Ned 1, which replaced the MAKIINA as the project arm. `ARCHITECTURE.md` was written before this driver and still lists it as planned.
+- **Planned:** vision, trajectory planning, control and supervisor nodes.
 
 The unit tests need ROS 2 (`geometry_msgs`, `rclpy`). The documentation is in Portuguese and the code in English.
 
