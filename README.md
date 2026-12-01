@@ -1,6 +1,6 @@
 # SUTURA: Low-Cost Autonomous Suturing
 
-![Pen holder for the Niryo Ned gripper](images/pen-holder.png)
+![Niryo Ned 1 arm with the pen holder in its gripper, after drawing a circle](images/cover.jpg)
 
 SUTURA (Suture Robotisée Autonome à faible coût) is the year project of a team of three students in the Autonomous Robotics program at ENSTA (2026 to 2027, in progress). The goal is a demonstrator that goes from detecting an incision on a silicone suture pad to closing it, with a budget of about 2,000 euros. Tests are only done on silicone pads.
 
@@ -58,9 +58,11 @@ The Ned 1 of the project and the pen holder on its gripper, with drawing tests o
 |---|---|
 | ![Niryo Ned 1 arm at the workstation](images/ned-workstation.jpg) | ![Pen holder clamped in the gripper](images/pen-holder-printed.jpg) |
 
-| Circle drawn by the arm | Stitch pattern drawn along a line |
+| Pen holder (CAD) | Stitch pattern drawn along a line |
 |---|---|
-| ![Circle drawn with the pen holder](images/pen-test-circle.jpg) | ![Arm drawing a stitch pattern with the pen](images/pen-test-zigzag.gif) |
+| ![CAD model of the pen holder for the Niryo Ned gripper](images/pen-holder.png) | ![Arm drawing a stitch pattern with the pen](images/pen-test-zigzag.gif) |
+
+The photo at the top shows a circle drawn by the arm with the pen holder.
 
 The video of the stitch pattern test (12 s, no sound) is in [`media/pen-test-zigzag.mp4`](media/pen-test-zigzag.mp4).
 
