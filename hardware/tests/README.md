@@ -1,0 +1,19 @@
+# Tests of the hardware scripts (simulation only)
+
+Added in December 2026. These tests run `calib_ned.py` and `desenho_caneta.py` in their `--sim` mode, with the fake robot of each script, so no arm is needed. They are software checks of the script logic only and were not run on the robot: the fake robot has an approximate geometry, so the numbers it produces say nothing about the real Ned 1.
+
+What is checked:
+
+- `calib_ned.py --sim --yes --only C0,C1,C2,C3,C4,C5` ends with exit code 0, every module reports ok, and the CSV and JSON files of each module are written.
+- `calib_ned.py` stops when a fault is injected with `--sim-fault temp` (over temperature) or `--sim-fault error` (hardware error without manual acceptance).
+- `desenho_caneta.py --sim` draws every figure, writes `medicoes.csv` and gives the same measurements when run twice with the same seed.
+- `desenho_caneta.py` stops when an over temperature fault is injected.
+
+To run them:
+
+```
+pip install numpy pytest
+pytest hardware/tests
+```
+
+The GitHub Actions workflow in `.github/workflows/tests.yml` runs the same tests on every push. It only needs Python and numpy; the ROS 2 package in `src/` is not part of this workflow.
