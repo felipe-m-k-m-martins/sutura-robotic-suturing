@@ -56,7 +56,7 @@ The Ned 1 of the project and the pen holder on its gripper, with drawing tests o
 
 | Ned 1 arm | Pen holder on the gripper |
 |---|---|
-| ![Niryo Ned 1 arm at the workstation](images/ned-workstation.jpg) | ![Printed pen holder clamped in the gripper](images/pen-holder-printed.jpg) |
+| ![Niryo Ned 1 arm at the workstation](images/ned-workstation.jpg) | ![Pen holder clamped in the gripper](images/pen-holder-printed.jpg) |
 
 | Circle drawn by the arm | Stitch pattern drawn along a line |
 |---|---|
