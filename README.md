@@ -16,7 +16,8 @@ ARCHITECTURE.md    architecture of the package: what is implemented and what is 
 docs/SETUP.md      environment setup (ROS 2 Jazzy, PyNiryo 1.0.5, network with the Ned 1)
 hardware/scripts/  my calibration and test scripts for the Ned 1 (Python, PyNiryo 1.0.5)
 hardware/cad/      pen holder for the gripper (STEP)
-images/            figures used in this README
+images/            photos and figures used in this README
+media/             video of a drawing test on the arm (no sound)
 ```
 
 ## ROS 2 package (team)
@@ -48,6 +49,20 @@ python hardware/scripts/desenho_caneta.py --sim
 ```
 
 On the real arm they need `pyniryo` 1.0.5. Comments and console messages of these scripts are in Portuguese.
+
+### At the workstation
+
+The Ned 1 of the project and the pen holder on its gripper, with drawing tests on the real arm.
+
+| Ned 1 arm | Pen holder on the gripper |
+|---|---|
+| ![Niryo Ned 1 arm at the workstation](images/ned-workstation.jpg) | ![Printed pen holder clamped in the gripper](images/pen-holder-printed.jpg) |
+
+| Circle drawn by the arm | Stitch pattern drawn along a line |
+|---|---|
+| ![Circle drawn with the pen holder](images/pen-test-circle.jpg) | ![Arm drawing a stitch pattern with the pen](images/pen-test-zigzag.gif) |
+
+The video of the stitch pattern test (12 s, no sound) is in [`media/pen-test-zigzag.mp4`](media/pen-test-zigzag.mp4).
 
 ## Team
 
