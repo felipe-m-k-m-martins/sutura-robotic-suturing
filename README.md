@@ -1,6 +1,6 @@
 # SUTURA: Low-Cost Autonomous Suturing
 
-![Niryo Ned 1 arm with its gripper](images/ned-workstation.jpg)
+<img src="images/ned-workstation.jpg" alt="Niryo Ned 1 arm with its gripper" width="420">
 
 SUTURA (Suture Robotisée Autonome à faible coût) is the year project of a team of three students in the Autonomous Robotics program at ENSTA (2026 to 2027, in progress). The goal is a demonstrator that goes from detecting an incision on a silicone suture pad to closing it, with a budget of about 2,000 euros. Tests are only done on silicone pads.
 
