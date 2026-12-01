@@ -39,7 +39,7 @@ The unit tests need ROS 2 (`geometry_msgs`, `rclpy`). The documentation is in Po
 | `hardware/scripts/teste_juntas.py` | Moves each joint alone from the home pose and measures the error after 0.5 s. |
 | `hardware/scripts/teste_precisao.py` | Compares `move_pose` and `move_linear_pose` with two tool pitches on the same 8 cm square. |
 | `hardware/scripts/teste_zigzag.py` | First zigzag suture test with the pen held by the gripper. |
-| `hardware/cad/pen-holder.step` | Pen holder for the gripper (43 × 115 × 24 mm). |
+| `hardware/cad/pen-holder.step` | Pen holder for the gripper (43 × 115 × 24 mm). It is an intermediate step: drawing with a pen tests the arm trajectories before any suturing tool is used. |
 
 `calib_ned.py` and `desenho_caneta.py` have a `--sim` mode with a fake robot, to check the whole flow without the arm:
 
