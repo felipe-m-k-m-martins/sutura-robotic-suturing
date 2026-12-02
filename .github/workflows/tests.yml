@@ -13,6 +13,6 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install Python packages
-        run: pip install numpy pytest
+        run: pip install numpy matplotlib pytest
       - name: Run the hardware scripts in --sim mode
         run: pytest -v hardware/tests

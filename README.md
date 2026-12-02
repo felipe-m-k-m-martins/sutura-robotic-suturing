@@ -17,6 +17,8 @@ src/sutura/        ROS 2 package of the team (ament_python, ROS 2 Jazzy)
 ARCHITECTURE.md    architecture of the package: what is implemented and what is planned
 docs/SETUP.md      environment setup (ROS 2 Jazzy, PyNiryo 1.0.5, network with the Ned 1)
 hardware/scripts/  my calibration and test scripts for the Ned 1 (Python, PyNiryo 1.0.5)
+hardware/tools/    tools that read the output of the scripts (plots)
+hardware/tests/    tests of the scripts in --sim mode
 hardware/cad/      pen holder for the gripper (STEP)
 images/            photos and figures used in this README
 media/             video of a drawing test on the arm (no sound)
@@ -51,6 +53,21 @@ python hardware/scripts/desenho_caneta.py --sim
 ```
 
 On the real arm they need `pyniryo` 1.0.5. Comments and console messages of these scripts are in Portuguese.
+
+### Plots of a run (December 2026)
+
+[`hardware/tools/plot_run.py`](hardware/tools/plot_run.py) reads the output folder of a `calib_ned.py` or `desenho_caneta.py` run and plots it: for the drawing test, the commanded figures with the pose read at each vertex and the XY error per vertex; for the calibration, the joint error of C2, the settling curves of C3 and the mean error on each cell of the C4 grid. It only reads the CSV files, so it works the same on a run from the arm.
+
+```
+python hardware/scripts/desenho_caneta.py --sim --out out
+python hardware/tools/plot_run.py out/<run folder> --out drawing.png
+```
+
+The two figures below come from `--sim` runs, with the fake robot of each script. They are simulation only and were not made on the robot: the fake robot has an approximate geometry and a simplified error model, so the numbers show how the tool works and say nothing about the accuracy of the real Ned 1.
+
+![Plot of a desenho_caneta.py run in --sim mode](images/sim-run-drawing.png)
+
+![Plot of a calib_ned.py run in --sim mode](images/sim-run-calibration.png)
 
 ### At the workstation
 

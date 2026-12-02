@@ -8,12 +8,13 @@ What is checked:
 - `calib_ned.py` stops when a fault is injected with `--sim-fault temp` (over temperature) or `--sim-fault error` (hardware error without manual acceptance).
 - `desenho_caneta.py --sim` draws every figure, writes `medicoes.csv` and gives the same measurements when run twice with the same seed.
 - `desenho_caneta.py` stops when an over temperature fault is injected.
+- `tools/plot_run.py` (`test_plot_run.py`) plots a `--sim` run of each script, and the mean and maximum XY error it computes for each figure match the ones printed by `desenho_caneta.py`.
 
 To run them:
 
 ```
-pip install numpy pytest
+pip install numpy matplotlib pytest
 pytest hardware/tests
 ```
 
-The GitHub Actions workflow in `.github/workflows/tests.yml` runs the same tests on every push. It only needs Python and numpy; the ROS 2 package in `src/` is not part of this workflow.
+The GitHub Actions workflow in `.github/workflows/tests.yml` runs the same tests on every push. It only needs Python, numpy and matplotlib; the ROS 2 package in `src/` is not part of this workflow.
