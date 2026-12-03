@@ -18,6 +18,7 @@ ARCHITECTURE.md    architecture of the package: what is implemented and what is 
 docs/SETUP.md      environment setup (ROS 2 Jazzy, PyNiryo 1.0.5, network with the Ned 1)
 hardware/scripts/  my calibration and test scripts for the Ned 1 (Python, PyNiryo 1.0.5)
 hardware/tools/    tools that read the output of the scripts (plots)
+hardware/kinematics/  forward kinematics of the Ned from the official Niryo URDF
 hardware/tests/    tests of the scripts in --sim mode
 hardware/cad/      pen holder for the gripper (STEP)
 images/            photos and figures used in this README
@@ -68,6 +69,25 @@ The two figures below come from `--sim` runs, with the fake robot of each script
 ![Plot of a desenho_caneta.py run in --sim mode](images/sim-run-drawing.png)
 
 ![Plot of a calib_ned.py run in --sim mode](images/sim-run-calibration.png)
+
+### Forward kinematics of the Ned (December 2026)
+
+[`hardware/kinematics/ned_fk.py`](hardware/kinematics/ned_fk.py) computes the pose of `tool_link` (the frame that PyNiryo returns with `get_pose`) from the six joint angles of the Ned 1. The link offsets, joint axes and joint limits are copied from the URDF of the Ned in the official Niryo ROS stack, [`niryo_robot_description/urdf/ned`](https://github.com/NiryoRobotics/ned_ros/blob/a9f54963b81f4ac094335b3f96b0e4fa727b8b74/niryo_robot_description/urdf/ned/without_mesh_niryo_ned.urdf.xacro) (with the hand to tool distance and the limits from [`niryo_ned_param.urdf.xacro`](https://github.com/NiryoRobotics/ned_ros/blob/a9f54963b81f4ac094335b3f96b0e4fa727b8b74/niryo_robot_description/urdf/ned/niryo_ned_param.urdf.xacro)). It is a computation tool only and was not checked on the robot: it gives the nominal pose of the Niryo model, without the joint offsets and gains that `calib_ned.py` measures, and without the pen holder.
+
+```
+python hardware/kinematics/ned_fk.py                    # PyNiryo home pose
+python hardware/kinematics/ned_fk.py 0 0.5 -1.25 0 0 0  # any six joint angles [rad]
+```
+
+| Joints [rad] | tool_link position [mm] | Pitch [rad] |
+|---|---|---|
+| All at 0 | (288.2, 0, 434.2) | 0 |
+| PyNiryo home, (0, 0.3, -1.3, 0, 0, 0) | (130.5, 0, 176.3) | 1.00 |
+| Home of `calib_ned.py` and `teste_juntas.py`, (0, 0.5, -1.25, 0, 0, 0) | (135.1, 0, 213.5) | 0.75 |
+
+The PyNiryo home pose is the one of `move_to_home_pose` in [PyNiryo 1.0.5](https://github.com/NiryoRobotics/pyniryo/blob/v1.0.5/pyniryo/api/tcp_client.py), "a position where the forearm lays on shoulder". The tests in [`hardware/tests/test_ned_fk.py`](hardware/tests/test_ned_fk.py) compare both home poses, and other poses in the vertical plane of the arm, with a closed form written from the same link lengths, and check that joint 1 turns the arm about the vertical axis and joint 6 only rolls the tool. The same chain code, run with the Ned2 URDF of the same repository, gives the two forward kinematics results published by Niryo in the [PyNiryo test suite](https://github.com/NiryoRobotics/pyniryo/blob/a6f02c0bc440bdb156e1320778e70647854d3869/tests/02_move_functions.py) within their 1 cm rounding, which checks the way the URDF transforms are chained.
+
+![Forward kinematics of the Ned in three poses](images/ned-fk-home.png)
 
 ### At the workstation
 

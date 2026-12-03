@@ -9,6 +9,7 @@ What is checked:
 - `desenho_caneta.py --sim` draws every figure, writes `medicoes.csv` and gives the same measurements when run twice with the same seed.
 - `desenho_caneta.py` stops when an over temperature fault is injected.
 - `tools/plot_run.py` (`test_plot_run.py`) plots a `--sim` run of each script, and the mean and maximum XY error it computes for each figure match the ones printed by `desenho_caneta.py`.
+- `kinematics/ned_fk.py` (`test_ned_fk.py`) gives the pose of the closed form at the PyNiryo home pose, at the home of the scripts and at other poses in the vertical plane, and the same chain code with the Ned2 URDF matches the forward kinematics values published in the PyNiryo test suite. This checks the computation only, not the robot.
 
 To run them:
 
