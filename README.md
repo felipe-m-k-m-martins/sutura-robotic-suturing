@@ -18,7 +18,7 @@ ARCHITECTURE.md    architecture of the package: what is implemented and what is 
 docs/SETUP.md      environment setup (ROS 2 Jazzy, PyNiryo 1.0.5, network with the Ned 1)
 hardware/scripts/  my calibration and test scripts for the Ned 1 (Python, PyNiryo 1.0.5)
 hardware/tools/    tools that read the output of the scripts (plots)
-hardware/kinematics/  forward kinematics of the Ned from the official Niryo URDF
+hardware/kinematics/  forward kinematics of the Ned from the official Niryo URDF and reachable area of the pen tip
 hardware/tests/    tests of the scripts in --sim mode
 hardware/cad/      pen holder for the gripper (STEP)
 images/            photos and figures used in this README
@@ -88,6 +88,36 @@ python hardware/kinematics/ned_fk.py 0 0.5 -1.25 0 0 0  # any six joint angles [
 The PyNiryo home pose is the one of `move_to_home_pose` in [PyNiryo 1.0.5](https://github.com/NiryoRobotics/pyniryo/blob/v1.0.5/pyniryo/api/tcp_client.py), "a position where the forearm lays on shoulder". The tests in [`hardware/tests/test_ned_fk.py`](hardware/tests/test_ned_fk.py) compare both home poses, and other poses in the vertical plane of the arm, with a closed form written from the same link lengths, and check that joint 1 turns the arm about the vertical axis and joint 6 only rolls the tool. The same chain code, run with the Ned2 URDF of the same repository, gives the two forward kinematics results published by Niryo in the [PyNiryo test suite](https://github.com/NiryoRobotics/pyniryo/blob/a6f02c0bc440bdb156e1320778e70647854d3869/tests/02_move_functions.py) within their 1 cm rounding, which checks the way the URDF transforms are chained.
 
 ![Forward kinematics of the Ned in three poses](images/ned-fk-home.png)
+
+### Reachable area with the pen holder (December 2026)
+
+[`hardware/kinematics/workspace.py`](hardware/kinematics/workspace.py) computes where the pen tip can reach on a horizontal plane, with the pen orientation of `desenho_caneta.py` (roll 0, pitch 1.50 rad, yaw pointing away from the base). It is a geometry tool only and was not checked on the robot. It uses the link lengths of the URDF above, the tighter of the URDF joint limits and the limit table of `desenho_caneta.py`, and a tool length of 220 mm from `tool_link` to the pen tip:
+
+| Part | Length | Source |
+|---|---|---|
+| Gripper | 85 mm | TCP of the Standard gripper (ID 11) in the `tool_list` parameter of the [Niryo tools commander documentation](https://niryorobotics.github.io/ned_ros/packages/high_level/niryo_robot_tools_commander.html), used as the position of the finger ends where the holder halves are screwed (not measured on the gripper) |
+| Pen holder | 115 mm | [`hardware/cad/pen-holder.step`](hardware/cad/pen-holder.step), read with OCP: 43.3 x 115 x 24 mm, pen channel of 9.35 mm radius centred between the two M3 holes, so the pen lies on the gripper axis |
+| Pen out of the holder | 20 mm | assumed, not measured; option `--pen-out` |
+
+For each point of a 1 mm grid of radius and height, the script places `tool_link` and joint 5 from the tip and the pitch, solves joints 2 and 3 in closed form (both elbow solutions) and keeps the point when joints 2, 3 and 5 are inside the limits. Joint 1 then sweeps it within its limits (plus or minus 2.80 rad). Collisions of the arm, the gripper or the pen with the table are not checked.
+
+| Height of the pen tip | Reachable radius | Area of the plane | Drawing area of `desenho_caneta.py` inside |
+|---|---|---|---|
+| 0 mm (bottom of the base) | 128 to 477 mm | 5912 cm² | yes |
+| 50 mm | 145 to 464 mm | 5440 cm² | yes |
+| 100 mm | 151 to 445 mm | 4906 cm² | yes |
+
+The drawing area of the script (x from 180 to 300 mm, y from -90 to 90 mm) is inside the reachable area for every tip height up to 225 mm. The outer radius at the bottom of the base needs the arm almost fully stretched, so the useful area for drawing is smaller than the table suggests. With the pen pointing straight down (`--pitch 1.5708`) the radii shrink by about 20 mm, and every 20 mm of pen out of the holder lowers the highest plane that still contains the whole drawing area by about 20 mm.
+
+```
+python hardware/kinematics/workspace.py --figure images/ned-workspace-pen.png
+python hardware/kinematics/workspace.py --pen-out 30 --pitch 1.5708
+python hardware/kinematics/workspace.py --from-step     # rereads the holder from the STEP (needs cadquery-ocp)
+```
+
+![Reachable pen tip positions of the Ned with the pen holder](images/ned-workspace-pen.png)
+
+The tests in [`hardware/tests/test_workspace.py`](hardware/tests/test_workspace.py) rebuild reachable points with the six joint chain of `ned_fk.py` at random joint 1 angles and check the tip position and orientation, check unreachable points, the values of the table and, when OCP is installed, the dimensions read from the STEP file.
 
 ### At the workstation
 

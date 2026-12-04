@@ -10,6 +10,7 @@ What is checked:
 - `desenho_caneta.py` stops when an over temperature fault is injected.
 - `tools/plot_run.py` (`test_plot_run.py`) plots a `--sim` run of each script, and the mean and maximum XY error it computes for each figure match the ones printed by `desenho_caneta.py`.
 - `kinematics/ned_fk.py` (`test_ned_fk.py`) gives the pose of the closed form at the PyNiryo home pose, at the home of the scripts and at other poses in the vertical plane, and the same chain code with the Ned2 URDF matches the forward kinematics values published in the PyNiryo test suite. This checks the computation only, not the robot.
+- `kinematics/workspace.py` (`test_workspace.py`) puts the pen tip where asked when its joint solutions are rebuilt with the six joint chain of `ned_fk.py`, rejects points out of reach, gives the reachable radii and areas quoted in the main README and, when the OCP package is installed, reads the holder dimensions from the STEP file. Computation only, not checked on the robot.
 
 To run them:
 
