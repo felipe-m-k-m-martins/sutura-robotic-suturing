@@ -20,7 +20,7 @@ hardware/scripts/  my calibration and test scripts for the Ned 1 (Python, PyNiry
 hardware/tools/    tools that read the output of the scripts (plots)
 hardware/kinematics/  forward kinematics of the Ned from the official Niryo URDF and reachable area of the pen tip
 hardware/tests/    tests of the scripts in --sim mode
-hardware/cad/      pen holder for the gripper (STEP)
+hardware/cad/      pen holder for the gripper (STEP) and its dimensions read from the model
 images/            photos and figures used in this README
 media/             video of a drawing test on the arm (no sound)
 ```
@@ -118,6 +118,12 @@ python hardware/kinematics/workspace.py --from-step     # rereads the holder fro
 ![Reachable pen tip positions of the Ned with the pen holder](images/ned-workspace-pen.png)
 
 The tests in [`hardware/tests/test_workspace.py`](hardware/tests/test_workspace.py) rebuild reachable points with the six joint chain of `ned_fk.py` at random joint 1 angles and check the tip position and orientation, check unreachable points, the values of the table and, when OCP is installed, the dimensions read from the STEP file.
+
+### Pen holder dimensions (December 2026)
+
+[`hardware/cad/pen-holder-dimensions.md`](hardware/cad/pen-holder-dimensions.md) lists the dimensions of the pen holder read from the STEP model with OCP by [`hardware/cad/pen_holder_dimensions.py`](hardware/cad/pen_holder_dimensions.py): pen channel, mating face, clamping block, screw holes, volume, and views and sections of the part. They are dimensions of the CAD model, not measurements of the printed holder.
+
+![Views and sections of the pen holder from the STEP model](images/pen-holder-views.png)
 
 ### At the workstation
 
