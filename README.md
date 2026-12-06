@@ -17,7 +17,7 @@ src/sutura/        ROS 2 package of the team (ament_python, ROS 2 Jazzy)
 ARCHITECTURE.md    architecture of the package: what is implemented and what is planned
 docs/SETUP.md      environment setup (ROS 2 Jazzy, PyNiryo 1.0.5, network with the Ned 1)
 hardware/scripts/  my calibration and test scripts for the Ned 1 (Python, PyNiryo 1.0.5)
-hardware/tools/    tools that read the output of the scripts (plots)
+hardware/tools/    tools that read the output of the scripts (plots) and a running suture path concept (simulation only)
 hardware/kinematics/  forward kinematics of the Ned from the official Niryo URDF and reachable area of the pen tip
 hardware/tests/    tests of the scripts in --sim mode
 hardware/cad/      pen holder for the gripper (STEP) and its dimensions read from the model
@@ -124,6 +124,35 @@ The tests in [`hardware/tests/test_workspace.py`](hardware/tests/test_workspace.
 [`hardware/cad/pen-holder-dimensions.md`](hardware/cad/pen-holder-dimensions.md) lists the dimensions of the pen holder read from the STEP model with OCP by [`hardware/cad/pen_holder_dimensions.py`](hardware/cad/pen_holder_dimensions.py): pen channel, mating face, clamping block, screw holes, volume, and views and sections of the part. They are dimensions of the CAD model, not measurements of the printed holder.
 
 ![Views and sections of the pen holder from the STEP model](images/pen-holder-views.png)
+
+### Running suture path, concept (December 2026)
+
+[`hardware/tools/suture_path.py`](hardware/tools/suture_path.py) builds the path of a continuous (running) suture over a straight incision. It is a concept in simulation only: it computes a path and checks it against the kinematics above, it does not send anything to the arm, and it was not run on the robot.
+
+- **Stitch points:** the same as the `LinearPatternGenerator` of the team package and the zigzag of `desenho_caneta.py`: incision along y, first stitch 3 mm from the start, one stitch every 5 mm, entry 4 mm on the +x side and exit 4 mm on the -x side.
+- **Path of each stitch:** descent to the entry, needle pass from the entry to the exit on a circular arc under the incision (the path of the tip of a curved needle whose lowest point is `--depth` below the surface), lift at the exit, then travel over the top of the incision, diagonally, to the next entry, which is where the thread of a running suture crosses. Knots, thread tension and the tissue are not modelled. With `--pen` the pass is a straight line at the pen press depth of `desenho_caneta.py` (0.5 mm), so the same path could later be drawn on paper.
+- **Kinematics:** pen orientation of `desenho_caneta.py` (roll 0, pitch 1.50 rad, yaw pointing away from the base) and the 220 mm tool of `workspace.py`. Each point is solved with the closed form of `workspace.py`, keeping the elbow solution closest to the previous point, and checked against the joint limits. The tool keeps the same orientation during the pass, so only the tip follows the arc: a real curved needle would also have to turn about the incision axis.
+
+Default example: 60 mm incision centred at (240, 0) mm, the default figure size and centre of `desenho_caneta.py`, with the surface at z = 50 mm and a pass depth of 3 mm. Both values are examples, not measured on the pad; on the arm the surface height would come from the plane calibration of `desenho_caneta.py`.
+
+| Result (default example) | Value |
+|---|---|
+| Stitches | 11 |
+| Waypoints (one every 1 mm or less) | 412, all inside the joint limits |
+| Needle arc | radius 4.17 mm, 10.7 mm of arc per stitch |
+| Thread length | 117.7 mm under the surface, 94.3 mm over the top |
+| Joint ranges | q1 -0.114 to 0.097 rad, q2 0.075 to 0.136, q3 -0.612 to -0.524, q5 -1.075 to -0.993 |
+| Largest joint change between two waypoints | 0.005 rad (no elbow flip) |
+
+![Running suture path: top view, needle pass of the first stitch and joint angles](images/suture-path.png)
+
+```
+python hardware/tools/suture_path.py --csv path.csv --figure images/suture-path.png
+python hardware/tools/suture_path.py --length 40 --depth 4 --surface-z 60
+python hardware/tools/suture_path.py --pen
+```
+
+The script exits with code 2 when a waypoint is out of reach. The CSV has, for every waypoint, the segment, the stitch number, the tip position, the orientation and the six joint angles. The tests in [`hardware/tests/test_suture_path.py`](hardware/tests/test_suture_path.py) check the stitch points, the geometry of the arc, the order of the segments, the pen version and, with the six joint chain of `ned_fk.py`, that the joint angles put the tip on the path.
 
 ### At the workstation
 
