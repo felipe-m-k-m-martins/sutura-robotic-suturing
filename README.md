@@ -16,6 +16,7 @@ I am responsible for the hardware: the workstation of the Niryo Ned 1 arm and it
 src/sutura/        ROS 2 package of the team (ament_python, ROS 2 Jazzy)
 ARCHITECTURE.md    architecture of the package: what is implemented and what is planned
 docs/SETUP.md      environment setup (ROS 2 Jazzy, PyNiryo 1.0.5, network with the Ned 1)
+hardware/README.md guide to the scripts and tools of hardware/
 hardware/scripts/  my calibration and test scripts for the Ned 1 (Python, PyNiryo 1.0.5)
 hardware/tools/    tools that read the output of the scripts (plots) and a running suture path concept (simulation only)
 hardware/kinematics/  forward kinematics of the Ned from the official Niryo URDF and reachable area of the pen tip
@@ -54,6 +55,8 @@ python hardware/scripts/desenho_caneta.py --sim
 ```
 
 On the real arm they need `pyniryo` 1.0.5. Comments and console messages of these scripts are in Portuguese.
+
+A guide to every script and tool of `hardware/`, with their options and output files, is in [`hardware/README.md`](hardware/README.md) (December 2026).
 
 ### Plots of a run (December 2026)
 
